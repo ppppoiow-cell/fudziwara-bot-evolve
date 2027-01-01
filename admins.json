@@ -1,0 +1,25 @@
+{
+  "admins": [
+    {"nickname": "Aleksey Efimenko", "vk_id": 244107455, "level": 7},
+    {"nickname": "Egor_Ufimtsev", "vk_id": 25799515, "level": 6},
+    {"nickname": "Rikuto_Yashida", "vk_id": 385211711, "level": 5},
+    {"nickname": "Sky_Whitish", "vk_id": 583397188, "level": 5},
+    {"nickname": "Stanislav_Mansory", "vk_id": 309251771, "level": 5},
+    {"nickname": "Sashenka_Yakovlev", "vk_id": 525399315, "level": 5},
+    {"nickname": "Diego_Bailey", "vk_id": 32589716, "level": 5},
+    {"nickname": "Nicolas_Pereira", "vk_id": 175397328, "level": 5},
+    {"nickname": "Nik_Chao", "vk_id": 191782027, "level": 5},
+    {"nickname": "Diego_Bailey", "vk_id": 584913156, "level": 5},
+    {"nickname": "Alikhanio_Franxxz", "vk_id": 400703224, "level": 5},
+    {"nickname": "Thomas_Basters", "vk_id": 282898864, "level": 5},
+    {"nickname": "August_Midtgaard", "vk_id": 550934174, "level": 5},
+    {"nickname": "Daniel_Salaru", "vk_id": 280600554, "level": 5},
+    {"nickname": "Edward_Thawne", "vk_id": 221013007, "level": 4},
+    {"nickname": "Flash_Fawkess", "vk_id": 258058865, "level": 4},
+    {"nickname": "Impressive_Plitts", "vk_id": 419395944, "level": 4},
+    {"nickname": "Ildar_Cabrero", "vk_id": 64981699, "level": 4},
+    {"nickname": "Nate_River", "vk_id": 55687844, "level": 4},
+    {"nickname": "Djon_Carter", "vk_id": 155850073, "level": 3},
+    {"nickname": "Wyatt_Hatred", "vk_id": 569178568, "level": 2}
+  ]
+}
