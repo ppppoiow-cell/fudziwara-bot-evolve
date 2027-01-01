@@ -16,7 +16,6 @@ SERVER_IP = "185.169.134.67"
 SERVER_PORT = 7777
 
 BOT_NAME = "FUDZIWARA BOT EVOLVE"
-
 RULES_URL = "https://evolve-rp.su/"
 
 # =========================
@@ -28,15 +27,15 @@ vk = vk_session.get_api()
 
 longpoll = VkBotLongPoll(vk_session, GROUP_ID)
 
-def send_message(peer_id, text):
+def send_message(peer_id, message):
     vk.messages.send(
         peer_id=peer_id,
-        message=text,
+        message=message,
         random_id=0
     )
 
 # =========================
-# ПОЛУЧЕНИЕ ОНЛАЙНА SA-MP
+# ПОЛУЧЕНИЕ ОНЛАЙНА
 # =========================
 
 def get_online():
@@ -89,13 +88,28 @@ def get_online():
 
 def handle_command(peer_id, text):
     parts = text.strip().split()
+
     if not parts:
         return
 
     command = parts[0].lower().split("@")[0]
 
+    # START
+    if command == "/start":
+        send_message(
+            peer_id,
+            "🟣 ДОБРО ПОЖАЛОВАТЬ!\n\n"
+            "Ты используешь FUDZIWARA BOT EVOLVE.\n\n"
+            "🎮 Возможности бота:\n\n"
+            "/online — онлайн сервера\n"
+            "/stats — информация о боте\n"
+            "/rules — правила проекта\n"
+            "/help — список команд\n\n"
+            "💜 Приятной игры на EVOLVE RP!"
+        )
+
     # ONLINE
-    if command == "/online":
+    elif command == "/online":
         send_message(peer_id, get_online())
 
     # STATS
@@ -105,8 +119,8 @@ def handle_command(peer_id, text):
             "🟣 FUDZIWARA BOT EVOLVE\n\n"
             "Автоматизированный VK-бот для EVOLVE RP.\n\n"
             "🎮 Сервер: EVOLVE RP\n"
-            "🌐 IP: 185.169.134.67:7777\n"
-            "⚙️ Версия: 1.0\n"
+            f"🌐 IP: {SERVER_IP}:{SERVER_PORT}\n"
+            "⚙️ Версия: 1.1\n"
             "💜 Разработчик: FUDZIWARA"
         )
 
@@ -125,6 +139,7 @@ def handle_command(peer_id, text):
             peer_id,
             "🟣 FUDZIWARA BOT EVOLVE\n\n"
             "📋 СПИСОК КОМАНД:\n\n"
+            "/start — запуск и приветствие\n"
             "/online — онлайн сервера\n"
             "/stats — информация о боте\n"
             "/rules — правила проекта\n"
