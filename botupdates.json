@@ -1,0 +1,15 @@
+
+{
+  "updates": [
+    {
+      "title": "Запуск FUDZIWARA BOT EVOLVE",
+      "date": "01.01.2027",
+      "description": "Добавлены команды online, stats, rules, help, top, leaders, admins и map."
+    },
+    {
+      "title": "Новая система новостей",
+      "date": "01.01.2027",
+      "description": "Добавлены отдельные разделы новостей EVOLVE RP и обновлений бота."
+    }
+  ]
+}
