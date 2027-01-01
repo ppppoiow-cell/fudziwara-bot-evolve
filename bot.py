@@ -336,16 +336,16 @@ def handle_command(peer_id, text):
     elif command == "/admins":
         send_message(peer_id, get_admins())
 
-        elif command == "/map":
-    send_message(
-        peer_id,
-        "🗺 EVOLVE RP | КАРТА ГЕТТО\n"
-        "━━━━━━━━━━━━━━━━━━\n"
-        "📍 Актуальная карта территорий:\n"
-        "https://wiki.evolve-rp.ru/tools/gangzones\n"
-        "━━━━━━━━━━━━━━━━━━\n"
-        "💜 FUDZIWARA BOT EVOLVE"
-    )
+    elif command == "/map":
+        send_message(
+            peer_id,
+            "🗺 EVOLVE RP | КАРТА ГЕТТО\n"
+            "━━━━━━━━━━━━━━━━━━\n"
+            "📍 Актуальная карта территорий:\n"
+            "https://wiki.evolve-rp.ru/tools/gangzones\n"
+            "━━━━━━━━━━━━━━━━━━\n"
+            "💜 FUDZIWARA BOT EVOLVE"
+        )
 
 
 # =========================
