@@ -9,6 +9,10 @@ import vk_api
 from vk_api.bot_longpoll import VkBotLongPoll, VkBotEventType
 
 
+# ==============================
+# НАСТРОЙКИ
+# ==============================
+
 TOKEN = os.environ["VK_TOKEN"]
 GROUP_ID = int(os.environ["GROUP_ID"])
 
@@ -17,11 +21,16 @@ SERVER_PORT = 7777
 
 BOT_NAME = "FUDZIWARA BOT EVOLVE"
 RULES_URL = "https://evolve-rp.su/"
+MAP_URL = "https://wiki.evolve-rp.ru/tools/gangzones"
 
 STATS_FILE = "stats.json"
 LEADERS_FILE = "leaders.json"
 ADMINS_FILE = "admins.json"
 
+
+# ==============================
+# VK API
+# ==============================
 
 vk_session = vk_api.VkApi(token=TOKEN)
 vk = vk_session.get_api()
@@ -29,7 +38,6 @@ longpoll = VkBotLongPoll(vk_session, GROUP_ID)
 
 
 def send_message(peer_id, message):
-    # Отправка длинных сообщений частями
     chunks = [
         message[i:i + 3500]
         for i in range(0, len(message), 3500)
@@ -43,9 +51,9 @@ def send_message(peer_id, message):
         )
 
 
-# =========================
+# ==============================
 # СТАТИСТИКА УЧАСТНИКОВ
-# =========================
+# ==============================
 
 def load_stats():
     try:
@@ -91,8 +99,14 @@ def get_top():
 
     for place, (user_id, count) in enumerate(sorted_users, 1):
         try:
-            user = vk.users.get(user_ids=int(user_id))[0]
-            name = f"{user['first_name']} {user['last_name']}"
+            user = vk.users.get(
+                user_ids=int(user_id)
+            )[0]
+
+            name = (
+                f"{user['first_name']} "
+                f"{user['last_name']}"
+            )
         except Exception:
             name = f"ID {user_id}"
 
@@ -107,9 +121,9 @@ def get_top():
     return "\n".join(result)
 
 
-# =========================
+# ==============================
 # ОНЛАЙН СЕРВЕРА
-# =========================
+# ==============================
 
 def get_online():
     try:
@@ -120,9 +134,15 @@ def get_online():
             + b"i"
         )
 
-        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+        with socket.socket(
+            socket.AF_INET,
+            socket.SOCK_DGRAM
+        ) as sock:
             sock.settimeout(3)
-            sock.sendto(packet, (SERVER_IP, SERVER_PORT))
+            sock.sendto(
+                packet,
+                (SERVER_IP, SERVER_PORT)
+            )
             data, _ = sock.recvfrom(2048)
 
         if len(data) < 16 or data[10:11] != b"i":
@@ -143,13 +163,17 @@ def get_online():
         return "🔴 Сервер не отвечает. Попробуй позже."
 
 
-# =========================
+# ==============================
 # ЛИДЕРЫ БАНД
-# =========================
+# ==============================
 
 def get_leaders():
     try:
-        with open(LEADERS_FILE, "r", encoding="utf-8") as file:
+        with open(
+            LEADERS_FILE,
+            "r",
+            encoding="utf-8"
+        ) as file:
             data = json.load(file)
 
         leaders = data.get("leaders", [])
@@ -162,7 +186,9 @@ def get_leaders():
 
         leaders = sorted(
             leaders,
-            key=lambda item: str(item.get("gang", "")).lower()
+            key=lambda item: str(
+                item.get("gang", "")
+            ).lower()
             if isinstance(item, dict) else ""
         )
 
@@ -182,11 +208,15 @@ def get_leaders():
             warnings = leader.get("warnings", 0)
             start = leader.get("start", "?")
             end = leader.get("end", "?")
-            departures = leader.get("departures", "Не указано")
+            departures = leader.get(
+                "departures",
+                "Не указано"
+            )
 
             try:
                 end_date = datetime.strptime(
-                    str(end), "%d.%m.%Y"
+                    str(end),
+                    "%d.%m.%Y"
                 ).date()
 
                 status = (
@@ -194,6 +224,7 @@ def get_leaders():
                     if end_date >= today
                     else "🔴 Срок завершён"
                 )
+
             except ValueError:
                 status = "⚪ Дата не указана"
 
@@ -209,21 +240,31 @@ def get_leaders():
             )
 
         result.append("\n💜 FUDZIWARA BOT EVOLVE")
+
         return "\n".join(result)
 
     except FileNotFoundError:
         return "🔴 Файл leaders.json не найден."
-    except (json.JSONDecodeError, TypeError, AttributeError):
+
+    except (
+        json.JSONDecodeError,
+        TypeError,
+        AttributeError
+    ):
         return "🔴 Ошибка в leaders.json."
 
 
-# =========================
+# ==============================
 # АДМИНИСТРАЦИЯ
-# =========================
+# ==============================
 
 def get_admins():
     try:
-        with open(ADMINS_FILE, "r", encoding="utf-8") as file:
+        with open(
+            ADMINS_FILE,
+            "r",
+            encoding="utf-8"
+        ) as file:
             data = json.load(file)
 
         admins = data.get("admins", [])
@@ -271,13 +312,90 @@ def get_admins():
 
     except FileNotFoundError:
         return "🔴 Файл admins.json не найден."
-    except (json.JSONDecodeError, TypeError, AttributeError):
+
+    except (
+        json.JSONDecodeError,
+        TypeError,
+        AttributeError
+    ):
         return "🔴 Ошибка в admins.json."
 
 
-# =========================
-# ОБРАБОТКА КОМАНД
-# =========================
+# ==============================
+# СИСТЕМА НОВОСТЕЙ
+# ==============================
+
+def get_news(filename, heading, footer):
+    try:
+        with open(
+            filename,
+            "r",
+            encoding="utf-8"
+        ) as file:
+            data = json.load(file)
+
+        updates = data.get("updates", [])
+
+        if not isinstance(updates, list):
+            return f"🔴 Ошибка структуры {filename}."
+
+        if not updates:
+            return "📭 Пока нет новостей."
+
+        result = [
+            heading,
+            "━━━━━━━━━━━━━━━━━━"
+        ]
+
+        for update in reversed(updates):
+            if not isinstance(update, dict):
+                continue
+
+            title = update.get("title", "Без названия")
+            date = update.get("date", "?")
+            description = update.get("description", "")
+
+            result.append(
+                f"\n📌 {title}\n"
+                f"📅 Дата: {date}\n"
+                f"📝 {description}\n"
+                "━━━━━━━━━━━━━━━━━━"
+            )
+
+        result.append(footer)
+
+        return "\n".join(result)
+
+    except FileNotFoundError:
+        return f"🔴 Файл {filename} не найден."
+
+    except (
+        json.JSONDecodeError,
+        TypeError,
+        AttributeError
+    ):
+        return f"🔴 Ошибка в файле {filename}."
+
+
+def get_updates():
+    return get_news(
+        "updates.json",
+        "📰 EVOLVE RP | NEWS",
+        "💜 FUDZIWARA SQUAD"
+    )
+
+
+def get_bot_updates():
+    return get_news(
+        "botupdates.json",
+        "🤖 FUDZIWARA BOT | UPDATES",
+        "💜 FUDZIWARA SQUAD"
+    )
+
+
+# ==============================
+# КОМАНДЫ
+# ==============================
 
 def handle_command(peer_id, text):
     command = text.split()[0].lower()
@@ -301,6 +419,7 @@ def handle_command(peer_id, text):
             "━━━━━━━━━━━━━━━━━━\n"
             "🤖 Информационный бот EVOLVE RP.\n"
             "⚙️ Создан для помощи игрокам.\n"
+            "👑 Разработчик: FUDZIWARA SQUAD\n"
             "━━━━━━━━━━━━━━━━━━"
         )
 
@@ -323,6 +442,8 @@ def handle_command(peer_id, text):
             "/leaders — список лидеров банд\n"
             "/admins — администрация проекта\n"
             "/map — актуальная карта гетто\n"
+            "/updates — новости EVOLVE RP\n"
+            "/botupdates — обновления нашего бота\n"
             "/help — список команд\n"
             "━━━━━━━━━━━━━━━━━━"
         )
@@ -342,27 +463,38 @@ def handle_command(peer_id, text):
             "🗺 EVOLVE RP | КАРТА ГЕТТО\n"
             "━━━━━━━━━━━━━━━━━━\n"
             "📍 Актуальная карта территорий:\n"
-            "https://wiki.evolve-rp.ru/tools/gangzones\n"
+            f"{MAP_URL}\n"
             "━━━━━━━━━━━━━━━━━━\n"
             "💜 FUDZIWARA BOT EVOLVE"
         )
 
+    elif command == "/updates":
+        send_message(peer_id, get_updates())
 
-# =========================
+    elif command == "/botupdates":
+        send_message(peer_id, get_bot_updates())
+
+
+# ==============================
 # ЗАПУСК БОТА
-# =========================
+# ==============================
 
 print(f"{BOT_NAME} запущен!")
 
 for event in longpoll.listen():
+
     if event.type == VkBotEventType.MESSAGE_NEW:
+
         message = event.obj.message
         message_text = message.get("text", "").strip()
         peer_id = message["peer_id"]
 
+        # Игнорируем обычные сообщения
         if not message_text.startswith("/"):
             continue
 
         count_message(message)
         handle_command(peer_id, message_text)
 
+
+    
