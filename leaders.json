@@ -2,19 +2,48 @@
   "leaders": [
     {
       "gang": "Grove Street Gang",
-      "nickname": "Nick_Name",
+      "nickname": "Torres_Syntax",
+      "vk_id": 863430307,
       "warnings": 0,
-      "start": "01.01.2027",
-      "end": "15.01.2027",
-      "departures": "0/80"
+      "start": "27.12.2026",
+      "end": "10.01.2027",
+      "departures": "46/80"
     },
     {
       "gang": "East Side Ballas Gang",
-      "nickname": "Nick_Name",
+      "nickname": "Fike_Henriquez",
+      "vk_id": 166123656,
       "warnings": 0,
-      "start": "01.01.2027",
-      "end": "15.01.2027",
-      "departures": "0/70"
+      "start": "28.12.2026",
+      "end": "11.01.2027",
+      "departures": "4/70"
+    },
+    {
+      "gang": "Los Santos Vagos Gang",
+      "nickname": "Apex_Monterro",
+      "vk_id": 311875969,
+      "warnings": 0,
+      "start": "19.12.2026",
+      "end": "02.01.2027",
+      "departures": "55/70"
+    },
+    {
+      "gang": "South Side Rifa Gang",
+      "nickname": "Franchesko_Cooper",
+      "vk_id": 219671075,
+      "warnings": 0,
+      "start": "25.12.2026",
+      "end": "08.01.2027",
+      "departures": "43/75"
+    },
+    {
+      "gang": "Varios Los Aztecas Gang",
+      "nickname": "Skezz_Miller",
+      "vk_id": 676635466,
+      "warnings": 0,
+      "start": "20.12.2026",
+      "end": "03.01.2027",
+      "departures": "43/75"
     }
   ]
 }
