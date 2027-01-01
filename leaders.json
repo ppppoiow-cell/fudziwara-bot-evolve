@@ -1,0 +1,20 @@
+{
+  "leaders": [
+    {
+      "gang": "Grove Street Gang",
+      "nickname": "Nick_Name",
+      "warnings": 0,
+      "start": "01.01.2027",
+      "end": "15.01.2027",
+      "departures": "0/80"
+    },
+    {
+      "gang": "East Side Ballas Gang",
+      "nickname": "Nick_Name",
+      "warnings": 0,
+      "start": "01.01.2027",
+      "end": "15.01.2027",
+      "departures": "0/70"
+    }
+  ]
+}
